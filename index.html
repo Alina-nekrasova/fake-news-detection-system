@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">Fake News Detector</div>
+            <span class="header-note">English text classification</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="intro">
+            <h1>Check a news article</h1>
+            <p>
+                Enter an English news article and compare
+                the predictions of machine learning models.
+            </p>
+        </div>
+
+        <div class="layout">
+
+            <section class="card">
+
+                <div class="card-heading">
+                    <h2>News article</h2>
+
+                    <button id="clearButton" class="clear">
+                        Clear text
+                    </button>
+                </div>
+
+                <textarea
+                    id="newsText"
+                    aria-label="News article text"
+                    placeholder="Paste an English-language news article here..."
+                ></textarea>
+
+                <div id="charCount">0 characters</div>
+
+                <label for="modelSelect">
+                    Machine learning model
+                </label>
+
+                <select id="modelSelect">
+
+                    <option value="logistic_regression">
+                        Logistic Regression
+                    </option>
+
+                    <option value="linear_svm">
+                        Linear SVM
+                    </option>
+
+                    <option value="random_forest" selected>
+                        Random Forest
+                    </option>
+
+                </select>
+
+                <div class="buttons">
+
+                    <button id="checkButton" class="primary">
+                        Check article
+                    </button>
+
+                    <button id="compareButton" class="secondary">
+                        Compare all models
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section class="card results-card">
+
+                <div class="card-heading">
+                    <h2>Classification results</h2>
+                </div>
+
+                <div id="result" aria-live="polite">
+                    <p class="placeholder">
+                        Your results will appear here.
+                    </p>
+                </div>
+
+                <p class="note">
+                    Predictions are based on learned text patterns
+                    and do not verify facts.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
